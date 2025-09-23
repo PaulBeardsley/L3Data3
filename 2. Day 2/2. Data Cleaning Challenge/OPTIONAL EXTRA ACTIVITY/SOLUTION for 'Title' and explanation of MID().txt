@@ -1,0 +1,41 @@
+How do we extract the Title, "Miss.", from the Name below?
+
+	Allen, Miss. Elisabeth Walton
+	    |    |    |    |    |
+	    5    10   15   20   25
+
+We can see that the Title starts at position 8 with "M" and ends at position 12 with ".".
+
+	StartPos  = 8
+	EndPos    = 12
+
+We can also see that there is a comma at position 6 and a full stop at position 12.
+
+	CommaPos  = 6     =FIND(",", [@Name])
+	DotPos    = 12    =FIND(".", [@Name])
+
+From CommaPos and DotPos, we can calculate StartPos and EndPos.
+
+	StartPos  = CommaPos + 2
+	EndPos    = DotPos
+
+Now we can use the MID() function to extract the Title. The syntax for MID() is:
+
+	=MID(text, start_num, num_chars)
+
+Which is equivalent to:
+
+	=MID(text, StartPos, EndPos - StartPos + 1)
+
+(You might wish to take a moment to convince yourself that the above formula is correct.)
+
+Substituting (StartPos = CommaPos + 2) and (EndPos = DotPos), we get:
+
+	=MID(Name, CommaPos + 2, DotPos - (CommaPos + 2) + 1)
+	=MID(Name, CommaPos + 2, DotPos - CommaPos - 2 + 1)
+	=MID(Name, CommaPos + 2, DotPos - CommaPos - 1)
+
+Final formula to copy and paste:
+
+	=MID([@Name], [@CommaPos] + 2, [@DotPos] - [@CommaPos] - 1)
+
